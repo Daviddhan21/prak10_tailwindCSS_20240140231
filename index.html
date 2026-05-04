@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Booking</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #eff6ff, #ffffff, #dbeafe);
+}
+
+.glass {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+}
+
+.card-hover {
+    transition: 0.3s;
+}
+.card-hover:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.btn-modern {
+    background: linear-gradient(to right, #2563eb, #3b82f6);
+    transition: 0.3s;
+}
+.btn-modern:hover {
+    transform: scale(1.05);
+}
+
+.fade {
+    animation: fadeUp 0.7s ease;
+}
+@keyframes fadeUp {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="glass shadow-md p-4 flex justify-between items-center sticky top-0 z-50">
+    <h1 class="text-xl font-bold text-blue-600">HealthCare+</h1>
+    <div class="space-x-4">
+        <a href="#" class="hover:text-blue-600">Home</a>
+        <a href="#dokter" class="hover:text-blue-600">Dokter</a>
+        <a href="#booking" class="hover:text-blue-600">Booking</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative py-16 px-6 rounded-b-[40px] text-white"
+    style="background: linear-gradient(135deg, #2563eb, #3b82f6);">
+
+    <div class="max-w-6xl mx-auto">
+        <p class="bg-white/20 inline-block px-4 py-1 rounded-full text-sm mb-4 fade">
+            Platform Kesehatan #1 Indonesia
+        </p>
+
+        <h2 class="text-4xl md:text-5xl font-bold mb-4 fade">
+            Kesehatan Anda,<br>
+            <span class="text-blue-200">Prioritas Kami</span>
+        </h2>
+
+        <p class="text-white/80 mb-6 fade">
+            Konsultasi dokter, booking jadwal, cek kesehatan — semua dalam satu platform.
+        </p>
+
+        <div class="flex flex-col md:flex-row gap-3 mb-6 fade">
+            <input type="text" placeholder="Cari dokter..."
+                class="flex-1 px-4 py-3 rounded-xl text-black outline-none">
+            <button class="bg-white text-blue-700 px-6 py-3 rounded-xl font-semibold">
+                Cari Dokter
+            </button>
+        </div>
+
+        <div class="flex gap-4 mb-10 fade">
+            <button class="bg-white text-blue-700 px-6 py-3 rounded-xl font-semibold">
+                Konsultasi Sekarang
+            </button>
+            <button class="border border-white px-6 py-3 rounded-xl">
+                Lihat Video
+            </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 fade">
+            <div class="bg-white/10 p-4 rounded-xl text-center backdrop-blur">
+                <h3 class="text-2xl font-bold">500+</h3>
+                <p class="text-sm text-white/70">Dokter Aktif</p>
+            </div>
+            <div class="bg-white/10 p-4 rounded-xl text-center backdrop-blur">
+                <h3 class="text-2xl font-bold">2M+</h3>
+                <p class="text-sm text-white/70">Pengguna</p>
+            </div>
+            <div class="bg-white/10 p-4 rounded-xl text-center backdrop-blur">
+                <h3 class="text-2xl font-bold">4.9★</h3>
+                <p class="text-sm text-white/70">Rating</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DOKTER -->
+<section id="dokter" class="py-10 px-5">
+    <h2 class="text-2xl font-bold text-center mb-8">Daftar Dokter</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- CARD 1 -->
+        <div onclick="pilihDokter('Dr. Vario')" class="bg-white p-4 rounded-2xl shadow-lg card-hover fade">
+
+            <div class="w-full h-52 bg-gray-100 rounded-xl overflow-hidden flex items-center justify-center">
+                <img src="doktervario.png" class="h-full object-contain">
+            </div>
+
+            <h3 class="font-bold text-lg mt-3">Dr. Vario</h3>
+            <p class="text-gray-600">Spesialis Mesin</p>
+
+            <button class="mt-3 btn-modern text-white px-4 py-2 rounded-lg w-full">
+                Pilih
+            </button>
+        </div>
+
+        <!-- CARD 2 -->
+        <div onclick="pilihDokter('Dr. Riky')" class="bg-white p-4 rounded-2xl shadow-lg card-hover fade">
+
+            <div class="w-full h-52 bg-gray-100 rounded-xl overflow-hidden flex items-center justify-center">
+                <img src="dokterriki.png" class="h-full object-contain">
+            </div>
+
+            <h3 class="font-bold text-lg mt-3">Dr. Riky</h3>
+            <p class="text-gray-600">Spesialis Anak</p>
+
+            <button class="mt-3 btn-modern text-white px-4 py-2 rounded-lg w-full">
+                Pilih
+            </button>
+        </div>
+
+        <!-- CARD 3 -->
+        <div onclick="pilihDokter('Dr. Akmal')" class="bg-white p-4 rounded-2xl shadow-lg card-hover fade">
+
+            <div class="w-full h-52 bg-gray-100 rounded-xl overflow-hidden flex items-center justify-center">
+                <img src="dokterakmal.png" class="h-full object-contain">
+            </div>
+
+            <h3 class="font-bold text-lg mt-3">Dr. Akmal</h3>
+            <p class="text-gray-600">Spesialis Pigmen Kulit</p>
+
+            <button class="mt-3 btn-modern text-white px-4 py-2 rounded-lg w-full">
+                Pilih
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="py-10 px-5">
+    <div class="glass max-w-lg mx-auto p-6 rounded-2xl shadow-xl fade">
+        <h2 class="text-2xl font-bold text-center mb-6">Form Booking</h2>
+
+        <form class="space-y-4">
+            <input type="text" placeholder="Nama"
+                class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-blue-400 outline-none">
+
+            <input type="date"
+                class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-blue-400 outline-none">
+
+            <select class="w-full p-3 border rounded-xl">
+                <option>Pilih Dokter</option>
+                <option>Dr. Vario</option>
+                <option>Dr. Riky</option>
+                <option>Dr. Akmal</option>
+            </select>
+
+            <button class="w-full btn-modern text-white py-3 rounded-xl shadow-md">
+                Submit Booking
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-blue-600 text-white text-center p-4 mt-10">
+    © 2026 HealthCare+ | Project Kelompok
+</footer>
+
+<script>
+function pilihDokter(nama){
+    document.querySelector("select").value = nama;
+    window.location.href = "#booking";
+}
+</script>
+
+</body>
+</html>
